@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Hugo Pereira Silva — Engenheiro de Software Full Stack Sênior</title>
+  <meta name="description" content="Portfólio de Engenharia de Software de Victor Hugo Pereira Silva. 12 anos em desenvolvimento web, 8 anos Full Stack. Estudos de caso em SaaS, Rust/Tauri, Android Nativo (INPI) e Agentes de IA." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Início">
+        <span class="brand-mark">VH</span>
+        <span class="brand-text">
+          <strong>Victor Pereira</strong>
+          <small data-i18n="brandRole">Full Stack Senior Engineer</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#cases" data-i18n="navCases">Estudos de Caso</a>
+        <a href="#stack" data-i18n="navStack">Arquitetura &amp; Stack</a>
+        <a href="#trajectory" data-i18n="navTrajectory">Trajetória</a>
+        <a href="#contact" data-i18n="navContact">Contato</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Alternar idioma">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Alternar tema">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span data-i18n="heroBadge">Disponível para projetos Sênior, Liderança Técnica &amp; Consultoria Remota</span>
+          </div>
+          <h1 data-i18n="heroTitle">
+            Engenharia Full Stack de ponta a ponta — de apps críticos a automações com IA.
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Sou <strong>Victor Hugo Pereira Silva</strong>, desenvolvedor com <strong>12 anos em desenvolvimento web</strong> e <strong>8 anos como Full Stack</strong>. Construo sistemas multiplataforma (Web, Mobile, Desktop nativo e Agentes de IA) focados em performance real, privacidade de dados e entrega em produção.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#cases" class="btn btn-primary" data-i18n="ctaCases">Explorar Estudos de Caso</a>
+            <a href="curriculos/Victor_Hugo_Pereira_Silva_Curriculo_PT.pdf" id="cvDownloadBtn" class="btn btn-secondary" download>
+              <span data-i18n="ctaDownloadCv">Baixar Currículo PDF (PT)</span>
+            </a>
+            <a href="curriculos/Victor_Hugo_Pereira_Silva_Resume_EN.pdf" id="cvAltDownloadBtn" class="btn btn-ghost" download>
+              <span data-i18n="ctaDownloadAlt">Resume PDF (EN)</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Credenciais em destaque">
+          <div class="hero-card-label" data-i18n="cardLabel">CREDENCIAIS DE ENGENHARIA</div>
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-value">12+</span>
+              <span class="metric-label" data-i18n="metricWeb">Anos em Dev Web</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">8+</span>
+              <span class="metric-label" data-i18n="metricFs">Anos Full Stack</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">INPI</span>
+              <span class="metric-label" data-i18n="metricInpi">RPC nº 512023003102-0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">iOS+</span>
+              <span class="metric-label" data-i18n="metricBuilds">App Store &amp; Play Store</span>
+            </div>
+          </div>
+
+          <div class="nda-box">
+            <div class="nda-title" data-i18n="ndaPolicyTitle">Política de Código &amp; Confidencialidade</div>
+            <p data-i18n="ndaPolicyText">
+              Projetos comerciais e sob NDA são apresentados aqui como <strong>Estudos de Caso arquiteturais</strong> com diagramas técnicos, decisões de engenharia e demos isoladas com dados fictícios — preservando 100% do código-fonte e da privacidade dos clientes.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section id="cases" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="casesKicker">PROJETOS EM PRODUÇÃO</span>
+            <h2 data-i18n="casesTitle">Estudos de Caso de Engenharia</h2>
+            <p class="section-sub" data-i18n="casesSub">
+              Selecione qualquer projeto para abrir a arquitetura completa, trade-offs técnicos, garantias de segurança e demonstrações interativas.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrar estudos de caso">
+            <button class="filter-pill active" data-filter="all" data-i18n="filterAll">Todos</button>
+            <button class="filter-pill" data-filter="saas" data-i18n="filterSaas">SaaS &amp; Sync</button>
+            <button class="filter-pill" data-filter="desktop" data-i18n="filterDesktop">Desktop &amp; Hardware</button>
+            <button class="filter-pill" data-filter="mobile" data-i18n="filterMobile">Mobile &amp; INPI</button>
+            <button class="filter-pill" data-filter="ai" data-i18n="filterAi">IA &amp; NDA</button>
+          </div>
+        </div>
+
+        <div id="casesGrid" class="cases-grid"></div>
+      </div>
+    </section>
+
+    <!-- STACK & ARCHITECTURE -->
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="stackKicker">DOMÍNIO TÉCNICO</span>
+            <h2 data-i18n="stackTitle">Arquitetura, Stack &amp; Segurança</h2>
+            <p class="section-sub" data-i18n="stackSub">
+              Ferramentas escolhidas por critério de engenharia, custo operacional, latência e privacidade — não por modismo.
+            </p>
+          </div>
+        </div>
+
+        <div id="stackGrid" class="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- TRAJECTORY & IP -->
+    <section id="trajectory" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="trajKicker">HISTÓRICO &amp; PROPRIEDADE INTELECTUAL</span>
+            <h2 data-i18n="trajTitle">Trajetória Profissional (2014 – Atual)</h2>
+          </div>
+        </div>
+
+        <div class="trajectory-layout">
+          <div id="timeline" class="timeline"></div>
+
+          <aside class="ip-card">
+            <span class="ip-badge" data-i18n="ipBadge">REGISTRO OFICIAL INPI</span>
+            <h3 data-i18n="ipTitle">Propriedade Intelectual de Software</h3>
+            <p data-i18n="ipDesc">
+              Coautor oficial do <strong>APLICATIVO FORDAN/UFES</strong>, registrado no Instituto Nacional da Propriedade Industrial (INPI) sob a Lei 9.609/98 (tutela de 50 anos).
+            </p>
+            <dl class="ip-meta">
+              <div>
+                <dt data-i18n="ipProcLabel">Processo RPC</dt>
+                <dd><code>512023003102-0</code></dd>
+              </div>
+              <div>
+                <dt data-i18n="ipHolderLabel">Titular</dt>
+                <dd>Universidade Federal do Espírito Santo (UFES)</dd>
+              </div>
+              <div>
+                <dt data-i18n="ipScopeLabel">Escopo Técnico</dt>
+                <dd data-i18n="ipScopeValue">Banco de Dados, Validação, Segurança &amp; Proteção de Dados</dd>
+              </div>
+              <div>
+                <dt data-i18n="ipReachLabel">Alcance</dt>
+                <dd data-i18n="ipReachValue">5 Universidades Federais + Google Play Store (59 builds)</dd>
+              </div>
+            </dl>
+            <a href="https://apps.apple.com/BR/app/Fordan/id6834203499" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" data-i18n="ipAppleCta">
+              Ver Aplicativo na Apple App Store (iOS) ↗
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.App.fordan" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block" data-i18n="ipPlayCta">
+              Ver Aplicativo na Google Play Store (Android) ↗
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <span class="section-kicker" data-i18n="contactKicker">VAMOS CONVERSAR</span>
+            <h2 data-i18n="contactTitle">Pronto para somar no seu time ou projeto?</h2>
+            <p class="section-sub" data-i18n="contactSub">
+              Aberto a posições de Engenheiro Full Stack Sênior, Tech Lead, arquitetura de sistemas sob medida e automações com IA.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/5527996708312" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              WhatsApp: (27) 99670-8312
+            </a>
+            <a href="mailto:victor.ti.pereira@gmail.com" class="btn btn-secondary">
+              victor.ti.pereira@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/victor-hugo-pereira-silva-059527235/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              LinkedIn ↗
+            </a>
+            <a href="https://github.com/TorugoTI" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              GitHub: @TorugoTI ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="yearNow">2026</span> Victor Hugo Pereira Silva — Vitória, ES</span>
+      <span data-i18n="footerNote">Construído sem exposição de código proprietário ou dados de clientes.</span>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="caseModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Fechar">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

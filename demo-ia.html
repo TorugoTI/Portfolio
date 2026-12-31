@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Sandbox — Agente de IA Multiagente (n8n + Redis + PostgreSQL) | Victor Pereira</title>
+  <meta name="description" content="Simulador interativo seguro (100% client-side, dados fictícios) demonstrando arquitetura multiagente com Redis Debounce, Postgres Chat Memory e Rolling Context Summary." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">VH</span>
+        <span class="brand-text">
+          <strong>Victor Pereira</strong>
+          <small>AI Multi-Agent Sandbox Demo</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação">
+        <a href="index.html#cases">← Voltar ao Portfólio</a>
+        <a href="curriculos/Victor_Hugo_Pereira_Silva_Curriculo_PT.pdf" download>Currículo PDF (PT)</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="resetDemoBtn" class="icon-btn" type="button" title="Reiniciar simulação">↺ Reset</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Alternar tema">☀</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-main">
+    <div class="container">
+      <div class="demo-intro">
+        <span class="badge badge-nda">SANDBOX 100% SEGURO • DADOS FICTÍCIOS • ZERO DADOS DE CLIENTE</span>
+        <h1>Simulador: Agente de IA Multiagente &amp; Memória em 3 Camadas</h1>
+        <p class="section-sub">
+          Este simulador roda <strong>100% no seu navegador</strong> (sem webhooks reais, sem chaves de API e sem dados de clientes sob NDA) para demonstrar na prática a arquitetura utilizada em produção com <strong>n8n + Evolution API (WhatsApp) + Redis + PostgreSQL/Supabase</strong>.
+        </p>
+      </div>
+
+      <!-- Cenários de 1 clique -->
+      <div class="scenario-bar" role="group" aria-label="Cenários rápidos para testar">
+        <span class="scenario-label">Testar cenário em 1 clique:</span>
+        <button class="btn btn-secondary btn-sm" id="scBurst" type="button">1. 3 Mensagens Picotadas (Redis)</button>
+        <button class="btn btn-secondary btn-sm" id="scAudio" type="button">2. Simular Áudio Transcrito</button>
+        <button class="btn btn-secondary btn-sm" id="scOverride" type="button">3. Mudar Critério (Slot Filling)</button>
+        <button class="btn btn-secondary btn-sm" id="scSchedule" type="button">4. Agendar Visita (Subagente)</button>
+        <button class="btn btn-secondary btn-sm" id="scHuman" type="button">5. Pausar IA / Assumir Humano</button>
+      </div>
+
+      <!-- Split-screen: WhatsApp Simulator + Live 3-Layer Architecture Inspector -->
+      <div class="demo-grid">
+        <!-- LEFT: WHATSAPP SIMULATOR -->
+        <section class="chat-shell" aria-label="Simulador WhatsApp">
+          <div class="chat-header">
+            <div>
+              <strong>Atendimento WhatsApp (Evolution API — Simulado)</strong>
+              <div class="chat-status">
+                <span id="aiModeDot" class="status-dot"></span>
+                <span id="aiModeLabel">IA Ativa (Roteador Multiagente)</span>
+              </div>
+            </div>
+            <button id="toggleHumanBtn" class="btn btn-ghost btn-sm" type="button">Assumir como Humano</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+          <form id="chatForm" class="chat-composer">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Digite uma mensagem (ex.: Quero alugar ap de 2 quartos no Centro até 2800)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Enviar</button>
+          </form>
+        </section>
+
+        <!-- RIGHT: 3-LAYER MEMORY INSPECTOR -->
+        <aside class="inspector-col" aria-label="Raio-X da Arquitetura em Tempo Real">
+          <!-- Layer 1: Redis -->
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <span class="layer-pill layer-redis">CAMADA 1 • REDIS (RAM)</span>
+              <span id="redisStateBadge" class="mini-status">IDLE</span>
+            </div>
+            <p class="inspector-desc">
+              Buffer de debounce (<code>RPUSH</code> → aguarda silêncio → consolida em 1 chamada LLM → <code>DEL</code>), evitando respostas picotadas e sobrecarga no PostgreSQL.
+            </p>
+            <div class="kv-row">
+              <span>Chave: <code>conv:sandbox-001</code></span>
+              <span>Chamadas LLM economizadas: <strong id="tokensSaved">0</strong></span>
+            </div>
+            <div class="debounce-track"><div id="debounceBar" class="debounce-fill"></div></div>
+            <pre id="redisQueueBox" class="code-box">[]</pre>
+          </div>
+
+          <!-- Layer 2: Router + Postgres Chat Memory -->
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <span class="layer-pill layer-router">CAMADA 2 • n8n ROTEADOR &amp; POSTGRES CHAT MEMORY</span>
+              <span id="activeAgentBadge" class="mini-status">aguardando</span>
+            </div>
+            <p class="inspector-desc">
+              Tabela <code>n8n_chat_histories</code> indexada por <code>sessionKey</code>. Sincroniza falas da IA <strong>e</strong> do atendente humano para nunca perder contexto na retomada.
+            </p>
+            <div id="pgHistoryBox" class="history-log"></div>
+          </div>
+
+          <!-- Layer 3: Rolling Context Summary -->
+          <div class="inspector-card">
+            <div class="inspector-head">
+              <span class="layer-pill layer-summary">CAMADA 3 • SUPABASE / POSTGRES (chats.memoria_contexto)</span>
+              <span id="summaryVersion" class="mini-status">v0</span>
+            </div>
+            <p class="inspector-desc">
+              <strong>Rolling Summary + Slot Filling:</strong> atualizado a cada turno consolidado; informações novas sobrescrevem contradições antigas e são injetadas no prompt do roteador.
+            </p>
+            <pre id="rollingSummaryBox" class="code-box summary-box"></pre>
+          </div>
+        </aside>
+      </div>
+
+      <section class="security-notes">
+        <h3>Por que esta demonstração é 100% segura contra roubo de dados?</h3>
+        <ul>
+          <li><strong>Zero backend ou credenciais reais:</strong> nenhum webhook de produção, URL de banco, token da Evolution API ou chave da OpenAI existe no código publicado.</li>
+          <li><strong>Zero dados de clientes (NDA / LGPD):</strong> todos os itens do catálogo, valores e conversas são gerados localmente em memória no navegador do visitante.</li>
+          <li><strong>Fidelidade arquitetural:</strong> reproduz exatamente o fluxo de produção (Debounce no Redis → Roteador Multiagente → Histórico sincronizado em <code>n8n_chat_histories</code> → Resumo estruturado em <code>chats.memoria_contexto</code>).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Victor Hugo Pereira Silva — Engenheiro Full Stack Sênior</span>
+      <a href="index.html">← Voltar para todos os Estudos de Caso</a>
+    </div>
+  </footer>
+
+  <script src="js/ai-demo.js"></script>
+</body>
+</html>
